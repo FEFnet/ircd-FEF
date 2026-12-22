@@ -682,10 +682,6 @@ set_default_conf(void)
 		alias_dict = rb_dictionary_create("alias", rb_strcasecmp);
 
 	// Set up channel{}
-	ConfigChannel.use_except = true;
-	ConfigChannel.use_invex = true;
-	ConfigChannel.use_forward = true;
-	ConfigChannel.use_knock = true;
 	ConfigChannel.knock_delay = 300;
 	ConfigChannel.knock_delay_channel = 60;
 	ConfigChannel.max_bans = 25;
@@ -696,17 +692,12 @@ set_default_conf(void)
 	ConfigChannel.no_join_on_split = false;
 	ConfigChannel.default_split_server_count = 10;
 	ConfigChannel.default_split_user_count = 15000;
-	ConfigChannel.burst_topicwho = false;
 	ConfigChannel.only_ascii_channels = false;
-	ConfigChannel.resv_forcepart = true;
-	ConfigChannel.channel_target_change = true;
 	ConfigChannel.disable_local_channels = false;
 	ConfigChannel.autochanmodes = MODE_NOPRIVMSGS | MODE_TOPICLIMIT;
 	ConfigChannel.displayed_usercount = 3;
 	ConfigChannel.strip_topic_colors = false;
 	ConfigChannel.opmod_send_statusmsg = false;
-	ConfigChannel.ip_bans_through_vhost = true;
-	ConfigChannel.invite_notify_notice = true;
 
 	// Set up general{} and log{}
 	ConfigFileEntry.default_operstring = NULL;
@@ -737,7 +728,6 @@ set_default_conf(void)
 	ConfigFileEntry.kline_with_reason = true;
 	ConfigFileEntry.hide_tkdline_duration = false;
 	ConfigFileEntry.warn_no_nline = true;
-	ConfigFileEntry.non_redundant_klines = true;
 	ConfigFileEntry.stats_e_disabled = false;
 	ConfigFileEntry.stats_c_oper_only = false;
 	ConfigFileEntry.stats_y_oper_only = false;
@@ -747,7 +737,6 @@ set_default_conf(void)
 	ConfigFileEntry.stats_i_oper_only = 1;
 	ConfigFileEntry.stats_P_oper_only = false;
 	ConfigFileEntry.map_oper_only = true;
-	ConfigFileEntry.operspy_admin_only = false;
 	ConfigFileEntry.pace_wait = 10;
 	ConfigFileEntry.pace_wait_simple = 1;
 	ConfigFileEntry.ping_warn_time = 0;
@@ -774,12 +763,7 @@ set_default_conf(void)
 	ConfigFileEntry.throttle_count = 4;
 	ConfigFileEntry.throttle_duration = 60;
 	ConfigFileEntry.target_change = true;
-	ConfigFileEntry.collision_fnc = true;
-	ConfigFileEntry.resv_fnc = true;
 	ConfigFileEntry.default_umodes = UMODE_INVISIBLE;
-	ConfigFileEntry.global_snotices = true;
-	ConfigFileEntry.operspy_dont_care_user_info = false;
-	ConfigFileEntry.use_propagated_bans = true;
 	ConfigFileEntry.max_ratelimit_tokens = 30;
 	ConfigFileEntry.away_interval = 30;
 	ConfigFileEntry.tls_ciphers_oper_only = false;
@@ -1512,7 +1496,6 @@ clear_out_old_conf(void)
 	rb_free(ConfigFileEntry.fname_serverlog);
 	rb_free(ConfigFileEntry.fname_killlog);
 	rb_free(ConfigFileEntry.fname_klinelog);
-	rb_free(ConfigFileEntry.fname_operspylog);
 	rb_free(ConfigFileEntry.fname_ioerrorlog);
 	if (ConfigFileEntry.hidden_caps != NULL)
 		for (size_t i = 0; ConfigFileEntry.hidden_caps[i] != NULL; i++)

@@ -2531,7 +2531,6 @@ static struct ConfEntry conf_channel_table[] = {
 
 	{  "default_split_user_count",          CF_INT,                 NULL,                                   0,          &ConfigChannel.default_split_user_count             },
 	{  "default_split_server_count",        CF_INT,                 NULL,                                   0,          &ConfigChannel.default_split_server_count           },
-	{  "burst_topicwho",                    CF_YESNO,               NULL,                                   0,          &ConfigChannel.burst_topicwho                       },
 	{  "knock_delay",                       CF_TIME,                NULL,                                   0,          &ConfigChannel.knock_delay                          },
 	{  "knock_delay_channel",               CF_TIME,                NULL,                                   0,          &ConfigChannel.knock_delay_channel                  },
 	{  "max_bans",                          CF_INT,                 NULL,                                   0,          &ConfigChannel.max_bans                             },
@@ -2540,18 +2539,10 @@ static struct ConfEntry conf_channel_table[] = {
 	{  "max_chans_per_user_large",          CF_INT,                 NULL,                                   0,          &ConfigChannel.max_chans_per_user_large             },
 	{  "no_create_on_split",                CF_YESNO,               NULL,                                   0,          &ConfigChannel.no_create_on_split                   },
 	{  "no_join_on_split",                  CF_YESNO,               NULL,                                   0,          &ConfigChannel.no_join_on_split                     },
-	{  "use_except",                        CF_YESNO,               NULL,                                   0,          &ConfigChannel.use_except                           },
-	{  "use_invex",                         CF_YESNO,               NULL,                                   0,          &ConfigChannel.use_invex                            },
-	{  "use_forward",                       CF_YESNO,               NULL,                                   0,          &ConfigChannel.use_forward                          },
-	{  "use_knock",                         CF_YESNO,               NULL,                                   0,          &ConfigChannel.use_knock                            },
-	{  "resv_forcepart",                    CF_YESNO,               NULL,                                   0,          &ConfigChannel.resv_forcepart                       },
-	{  "channel_target_change",             CF_YESNO,               NULL,                                   0,          &ConfigChannel.channel_target_change                },
 	{  "disable_local_channels",            CF_YESNO,               NULL,                                   0,          &ConfigChannel.disable_local_channels               },
 	{  "autochanmodes",                     CF_QSTRING,             conf_set_channel_autochanmodes,         0,          NULL                                                },
 	{  "displayed_usercount",               CF_INT,                 NULL,                                   0,          &ConfigChannel.displayed_usercount                  },
 	{  "opmod_send_statusmsg",              CF_YESNO,               NULL,                                   0,          &ConfigChannel.opmod_send_statusmsg                 },
-	{  "ip_bans_through_vhost",             CF_YESNO,               NULL,                                   0,          &ConfigChannel.ip_bans_through_vhost                },
-	{  "invite_notify_notice",              CF_YESNO,               NULL,                                   0,          &ConfigChannel.invite_notify_notice                 },
 
 	{  "\0",                                0,                      NULL,                                   0,          NULL                                                }
 };
@@ -2609,7 +2600,6 @@ static struct ConfEntry conf_general_table[] = {
 	{  "kline_with_reason",                 CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.kline_with_reason                  },
 	{  "hide_tkdline_duration",             CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.hide_tkdline_duration              },
 	{  "warn_no_nline",                     CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.warn_no_nline                      },
-	{  "non_redundant_klines",              CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.non_redundant_klines               },
 	{  "stats_e_disabled",                  CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.stats_e_disabled                   },
 	{  "stats_c_oper_only",                 CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.stats_c_oper_only                  },
 	{  "stats_y_oper_only",                 CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.stats_y_oper_only                  },
@@ -2619,7 +2609,6 @@ static struct ConfEntry conf_general_table[] = {
 	{  "stats_i_oper_only",                 CF_STRING,              conf_set_general_stats_i_oper_only,     0,          NULL                                                },
 	{  "stats_P_oper_only",                 CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.stats_P_oper_only                  },
 	{  "map_oper_only",                     CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.map_oper_only                      },
-	{  "operspy_admin_only",                CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.operspy_admin_only                 },
 	{  "pace_wait",                         CF_TIME,                NULL,                                   0,          &ConfigFileEntry.pace_wait                          },
 	{  "pace_wait_simple",                  CF_TIME,                NULL,                                   0,          &ConfigFileEntry.pace_wait_simple                   },
 	{  "ping_warn_time",                    CF_TIME,                NULL,                                   0,          &ConfigFileEntry.ping_warn_time                     },
@@ -2643,12 +2632,7 @@ static struct ConfEntry conf_general_table[] = {
 	{  "throttle_count",                    CF_INT,                 NULL,                                   0,          &ConfigFileEntry.throttle_count                     },
 	{  "throttle_duration",                 CF_TIME,                NULL,                                   0,          &ConfigFileEntry.throttle_duration                  },
 	{  "target_change",                     CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.target_change                      },
-	{  "collision_fnc",                     CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.collision_fnc                      },
-	{  "resv_fnc",                          CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.resv_fnc                           },
 	{  "default_umodes",                    CF_QSTRING,             conf_set_general_default_umodes,        0,          NULL                                                },
-	{  "global_snotices",                   CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.global_snotices                    },
-	{  "operspy_dont_care_user_info",       CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.operspy_dont_care_user_info        },
-	{  "use_propagated_bans",               CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.use_propagated_bans                },
 	{  "max_ratelimit_tokens",              CF_INT,                 NULL,                                   0,          &ConfigFileEntry.max_ratelimit_tokens               },
 	{  "away_interval",                     CF_INT,                 NULL,                                   0,          &ConfigFileEntry.away_interval                      },
 	{  "tls_ciphers_oper_only",             CF_YESNO,               NULL,                                   0,          &ConfigFileEntry.tls_ciphers_oper_only              },
@@ -2690,7 +2674,6 @@ static struct ConfEntry conf_log_table[] = {
 	{  "fname_serverlog",                   CF_QSTRING,             NULL,                                   PATH_MAX,   &ConfigFileEntry.fname_serverlog                    },
 	{  "fname_killlog",                     CF_QSTRING,             NULL,                                   PATH_MAX,   &ConfigFileEntry.fname_killlog                      },
 	{  "fname_klinelog",                    CF_QSTRING,             NULL,                                   PATH_MAX,   &ConfigFileEntry.fname_klinelog                     },
-	{  "fname_operspylog",                  CF_QSTRING,             NULL,                                   PATH_MAX,   &ConfigFileEntry.fname_operspylog                   },
 	{  "fname_ioerrorlog",                  CF_QSTRING,             NULL,                                   PATH_MAX,   &ConfigFileEntry.fname_ioerrorlog                   },
 
 	{  "\0",                                0,                      NULL,                                   0,          NULL                                                }
