@@ -2542,7 +2542,6 @@ static struct ConfEntry conf_channel_table[] = {
 	{  "disable_local_channels",            CF_YESNO,               NULL,                                   0,          &ConfigChannel.disable_local_channels               },
 	{  "autochanmodes",                     CF_QSTRING,             conf_set_channel_autochanmodes,         0,          NULL                                                },
 	{  "displayed_usercount",               CF_INT,                 NULL,                                   0,          &ConfigChannel.displayed_usercount                  },
-	{  "opmod_send_statusmsg",              CF_YESNO,               NULL,                                   0,          &ConfigChannel.opmod_send_statusmsg                 },
 
 	{  "\0",                                0,                      NULL,                                   0,          NULL                                                }
 };
@@ -2756,10 +2755,6 @@ newconf_init()
 	add_conf_item("blacklist", "matches", CF_QSTRING | CF_FLIST, conf_set_dnsbl_entry_matches);
 	add_conf_item("blacklist", "reject_reason", CF_QSTRING, conf_set_dnsbl_entry_reason);
 	add_conf_item("blacklist", "type", CF_STRING | CF_FLIST, conf_set_dnsbl_entry_type);
-
-	add_top_conf("cluster", conf_start_cluster, conf_cleanup_cluster, NULL);
-	add_conf_item("cluster", "flags", CF_STRING | CF_FLIST, conf_set_cluster_flags);
-	add_conf_item("cluster", "name", CF_QSTRING, conf_set_cluster_name);
 
 	add_top_conf("dnsbl", NULL, NULL, NULL);
 	add_conf_item("dnsbl", "host", CF_QSTRING, conf_set_dnsbl_entry_host);

@@ -3,6 +3,7 @@
 
 #include <librb-config.h>
 
+#include <unistd.h>
 #include <errno.h>
 #include <stddef.h>
 #include <sys/types.h>

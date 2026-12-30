@@ -692,12 +692,9 @@ set_default_conf(void)
 	ConfigChannel.no_join_on_split = false;
 	ConfigChannel.default_split_server_count = 10;
 	ConfigChannel.default_split_user_count = 15000;
-	ConfigChannel.only_ascii_channels = false;
 	ConfigChannel.disable_local_channels = false;
 	ConfigChannel.autochanmodes = MODE_NOPRIVMSGS | MODE_TOPICLIMIT;
 	ConfigChannel.displayed_usercount = 3;
-	ConfigChannel.strip_topic_colors = false;
-	ConfigChannel.opmod_send_statusmsg = false;
 
 	// Set up general{} and log{}
 	ConfigFileEntry.default_operstring = NULL;
@@ -742,7 +739,6 @@ set_default_conf(void)
 	ConfigFileEntry.ping_warn_time = 0;
 	ConfigFileEntry.short_motd = false;
 	ConfigFileEntry.hide_server = false;
-	ConfigFileEntry.hide_spoof_ips = true;
 	ConfigFileEntry.hide_error_messages = 1;
 	ConfigFileEntry.client_exit = true;
 	ConfigFileEntry.oper_only_umodes = UMODE_SERVNOTICE;
@@ -753,7 +749,6 @@ set_default_conf(void)
 	ConfigFileEntry.min_nonwildcard = 4;
 	ConfigFileEntry.min_nonwildcard_simple = 3;
 	ConfigFileEntry.default_floodcount = 8;
-	ConfigFileEntry.default_ident_timeout = IDENT_TIMEOUT_DEFAULT;
 	ConfigFileEntry.tkline_expire_notices = false;
 	ConfigFileEntry.post_registration_delay = 0;
 	ConfigFileEntry.connect_timeout = 30;
@@ -780,7 +775,6 @@ set_default_conf(void)
 	ConfigFileEntry.hide_opers = false;
 	ConfigFileEntry.drain_reason = NULL;
 	ConfigFileEntry.sasl_only_client_message = NULL;
-	ConfigFileEntry.identd_only_client_message = NULL;
 	ConfigFileEntry.sctp_forbidden_client_message = NULL;
 	ConfigFileEntry.ssltls_only_client_message = NULL;
 	ConfigFileEntry.not_authorised_client_message = NULL;
@@ -792,7 +786,6 @@ set_default_conf(void)
 	ConfigServerHide.flatten_links = false;
 	ConfigServerHide.links_delay = 300;
 	ConfigServerHide.hidden = false;
-	ConfigServerHide.disable_hidden = false;
 
 	// Set up serverinfo{}
 	// serverinfo::name and serverinfo::sid are not rehashable
